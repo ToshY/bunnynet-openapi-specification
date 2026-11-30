@@ -2,10 +2,10 @@
   {
     "source": "https://core-api-public-docs.b-cdn.net/docs/v3/public.json",
     "sourceDescription": "Core Platform API",
-    "updatedAt": "2026-11-18T00:03:24Z",
+    "updatedAt": "2026-11-30T17:30:09Z",
     "fileName": "core-api-v1.0.0.json",
     "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/core-api-v1.0.0.json",
-    "fileSha256": "86ed2bb2bb762faf4510ae7e1ad8f6dcb27f8022930b3c2d7ca2b5f2db959610"
+    "fileSha256": "abc7156d62e97a07388faf763d901b50def9316339552433a6a79210a91181c2"
   },
   {
     "source": "https://docs.bunny.net/docs/api-reference/origin-errors/openapi.json",
