@@ -6136,6 +6136,468 @@
         ]
       }
     },
+    "/apikey/scoped/{id}/copy": {
+      "post": {
+        "tags": [
+          "Scoped API Keys"
+        ],
+        "summary": "Copy Scoped API Key",
+        "description": "Creates a new scoped API key from an existing one. The new key needs its own name; every other field you leave out is taken from the source key. The source key keeps working.\n\nThe response holds the key itself in `Key`. It's returned only once, so store it securely.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "operationId": "CopyScopedApiKeyEndpoint_CopyScopedApiKey",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the scoped API key to copy",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "requestBody": {
+          "x-name": "request",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyScopedApiKeyRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 2
+        },
+        "responses": {
+          "200": {
+            "description": "The newly created scoped API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateScopedApiKeyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid (`model.invalid` for a missing body or a field length, `scopedapikey.validation` otherwise), a key with this name already exists (`scopedapikey.duplicate_name`), or the account has reached its scoped API key limit (`scopedapikey.limit_reached`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credentials are missing, invalid or expired, a scoped API key without `GlobalAllow` was used, or a scoped API key was used from an IP address it doesn't allow"
+          },
+          "403": {
+            "description": "The caller can't manage scoped API keys, or a team member asked for a permission, resource type or `GlobalAllow` their own team permissions don't cover (`scopedapikey.role_forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No scoped API key with this ID exists on the account, or a team member asked for a key they didn't create (`scopedapikey.not_found`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AccessKey": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          },
+          {
+            "bearer": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          }
+        ]
+      }
+    },
+    "/apikey/scoped": {
+      "post": {
+        "tags": [
+          "Scoped API Keys"
+        ],
+        "summary": "Create Scoped API Key",
+        "description": "Creates a scoped API key limited to the permissions, resources, IP addresses and expiry you set. The valid permissions and resource types come from [Get Scoped API Key Permissions](/api-reference/core/scoped-api-keys/get-scoped-api-key-permissions).\n\nThe response holds the key itself in `Key`. It's returned only once, so store it securely.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`. Team members can only grant permissions their own team permissions cover, and can't set `GlobalAllow`.",
+        "operationId": "CreateScopedApiKeyEndpoint_CreateScopedApiKey",
+        "requestBody": {
+          "x-name": "request",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateScopedApiKeyRequest"
+              }
+            }
+          },
+          "required": true,
+          "x-position": 1
+        },
+        "responses": {
+          "200": {
+            "description": "The created scoped API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateScopedApiKeyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid (`model.invalid` for a missing body or a field length, `scopedapikey.validation` otherwise), a key with this name already exists (`scopedapikey.duplicate_name`), or the account has reached its scoped API key limit (`scopedapikey.limit_reached`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credentials are missing, invalid or expired, a scoped API key without `GlobalAllow` was used, or a scoped API key was used from an IP address it doesn't allow"
+          },
+          "403": {
+            "description": "The caller can't manage scoped API keys, or a team member asked for a permission, resource type or `GlobalAllow` their own team permissions don't cover (`scopedapikey.role_forbidden`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AccessKey": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          },
+          {
+            "bearer": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Scoped API Keys"
+        ],
+        "summary": "List Scoped API Keys",
+        "description": "Lists the scoped API keys on your account, ordered by ID. The response never includes the keys themselves.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "operationId": "ListScopedApiKeysEndpoint_ListScopedApiKeys",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "The page number to return, starting at 1",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1,
+              "maximum": 2147483647.0,
+              "minimum": 1.0
+            },
+            "x-position": 1
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "description": "The number of keys per page, between 5 and 1000",
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1000,
+              "maximum": 1000.0,
+              "minimum": 5.0
+            },
+            "x-position": 2
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The list of scoped API keys on the account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginationListModelOfGetScopedApiKeyResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The page or perPage parameter is out of range",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credentials are missing, invalid or expired, a scoped API key without `GlobalAllow` was used, or a scoped API key was used from an IP address it doesn't allow"
+          },
+          "403": {
+            "description": "The caller can't manage scoped API keys"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "AccessKey": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          },
+          {
+            "bearer": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          }
+        ]
+      }
+    },
+    "/apikey/scoped/{id}": {
+      "delete": {
+        "tags": [
+          "Scoped API Keys"
+        ],
+        "summary": "Delete Scoped API Key",
+        "description": "Deletes a scoped API key. Requests made with the key stop working, though some services can keep accepting it for a few minutes.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "operationId": "DeleteScopedApiKeyEndpoint_DeleteScopedApiKey",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the scoped API key that should be deleted",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The scoped API key was successfully deleted"
+          },
+          "404": {
+            "description": "No scoped API key with this ID exists on the account, or a team member asked for a key they didn't create (`scopedapikey.not_found`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credentials are missing, invalid or expired, a scoped API key without `GlobalAllow` was used, or a scoped API key was used from an IP address it doesn't allow"
+          },
+          "403": {
+            "description": "The caller can't manage scoped API keys"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "AccessKey": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          },
+          {
+            "bearer": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          }
+        ]
+      },
+      "get": {
+        "tags": [
+          "Scoped API Keys"
+        ],
+        "summary": "Get Scoped API Key",
+        "description": "Returns a scoped API key's name, permissions, resources, allowed IP addresses and expiry. The key itself is never returned.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "operationId": "GetScopedApiKeyEndpoint_GetScopedApiKey",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the scoped API key that should be returned",
+            "schema": {
+              "type": "string"
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The scoped API key with the requested ID",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetScopedApiKeyResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No scoped API key with this ID exists on the account, or a team member asked for a key they didn't create (`scopedapikey.not_found`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credentials are missing, invalid or expired, a scoped API key without `GlobalAllow` was used, or a scoped API key was used from an IP address it doesn't allow"
+          },
+          "403": {
+            "description": "The caller can't manage scoped API keys"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "AccessKey": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          },
+          {
+            "bearer": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          }
+        ]
+      }
+    },
+    "/apikey/scoped/permissions": {
+      "get": {
+        "tags": [
+          "Scoped API Keys"
+        ],
+        "summary": "Get Scoped API Key Permissions",
+        "description": "Lists the resource types and permissions you can grant to a scoped API key, keyed by resource type. Use the resource type keys in `Resources` and the permission names in `Permissions` when you create a key. For a team member, only the resource types their own team permissions cover are returned.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.",
+        "operationId": "GetScopedApiKeyPermissionsEndpoint_GetScopedApiKeyPermissions",
+        "responses": {
+          "200": {
+            "description": "The resource types assignable to a scoped API key, with their display name, description and permissions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/ScopedResourceTypeInfo"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The credentials are missing, invalid or expired, a scoped API key without `GlobalAllow` was used, or a scoped API key was used from an IP address it doesn't allow"
+          },
+          "403": {
+            "description": "The caller can't manage scoped API keys"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "AccessKey": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          },
+          {
+            "bearer": [
+              "User",
+              "UserApi",
+              "SubuserManageApiKeys",
+              "SubuserAPIManageApiKeys"
+            ]
+          }
+        ]
+      }
+    },
     "/pullzone/{id}/tags": {
       "post": {
         "tags": [
@@ -15364,6 +15826,299 @@
           }
         }
       },
+      "CreateScopedApiKeyResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Id": {
+            "type": "string",
+            "description": "The ID of the new scoped API key, used to get, copy or delete it.",
+            "nullable": true
+          },
+          "Key": {
+            "type": "string",
+            "description": "The scoped API key itself, starting with \"bnyscpd_\". Send it in the AccessKey header. It's returned only once and can't be retrieved later.",
+            "nullable": true
+          }
+        }
+      },
+      "CopyScopedApiKeyRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Name"
+        ],
+        "properties": {
+          "Name": {
+            "type": "string",
+            "description": "A name for the new key, unique on the account. Compared trimmed and case-insensitively.",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "Description": {
+            "type": "string",
+            "description": "An optional description for the key. Leave null or omit to fall back to the source key's description; send an empty string to clear it.",
+            "maxLength": 500,
+            "minLength": 0,
+            "nullable": true
+          },
+          "ValidIps": {
+            "type": "array",
+            "description": "A list of IP addresses or CIDR blocks (e.g. \"203.0.113.0/24\") that are allowed to use this key. Leave null or omit to fall back to the source key's IP restrictions; send an empty array to allow any IP address.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "Expiry": {
+            "type": "string",
+            "description": "The UTC date and time after which the key can no longer be used. Must be in the future. Leave null or omit to fall back to the source key's expiry.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Permissions": {
+            "type": "array",
+            "description": "The list of permission scopes granted to this key, e.g. \"EdgeScript.Read\". Leave null or omit to fall back to the source key's permissions; send an empty array to grant none.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "Resources": {
+            "type": "object",
+            "description": "Limits the key's permissions to specific resources, keyed by resource type. Merged with the source key's resources per resource-type key: a key included here overrides the source's entry for that key (an empty array denies that resource type outright); a key not included here is kept from the source unchanged. Leave null or omit entirely to inherit all of the source's resources.",
+            "nullable": true,
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "GlobalAllow": {
+            "type": "boolean",
+            "description": "Grants full admin on every resource, letting this key stand in for a legacy API key. Leave null or omit to fall back to the source key's GlobalAllow setting.",
+            "nullable": true
+          }
+        }
+      },
+      "CreateScopedApiKeyRequest": {
+        "type": "object",
+        "example": {
+          "Name": "My scoped key",
+          "Description": "Used by the CI pipeline",
+          "ValidIps": [
+            "203.0.113.0/24"
+          ],
+          "Expiry": "2020-01-01T00:00:00Z",
+          "Permissions": [
+            "EdgeScript.Read",
+            "EdgeScript.Update",
+            "VideoLibrary.Read"
+          ],
+          "Resources": {
+            "edgescript": [
+              "12345"
+            ],
+            "videolibrary": [
+              "*"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "Name"
+        ],
+        "properties": {
+          "Name": {
+            "type": "string",
+            "description": "A name for the key, unique on the account. Compared trimmed and case-insensitively.",
+            "maxLength": 100,
+            "minLength": 1
+          },
+          "Description": {
+            "type": "string",
+            "description": "An optional description for the key.",
+            "maxLength": 500,
+            "minLength": 0,
+            "nullable": true
+          },
+          "ValidIps": {
+            "type": "array",
+            "description": "A list of IP addresses or CIDR blocks (e.g. \"203.0.113.0/24\") that are allowed to use this key. Both IPv4 and IPv6 addresses/blocks are supported. Leave empty or null to allow any IP address.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "Expiry": {
+            "type": "string",
+            "description": "The UTC date and time after which the key can no longer be used. Must be in the future. Leave null or omit for a key that never expires.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Permissions": {
+            "type": "array",
+            "description": "The list of permission scopes granted to this key, e.g. \"EdgeScript.Read\". The full list of valid permission strings can be retrieved from the [Get Scoped API Key Permissions](/api-reference/core/scoped-api-keys/get-scoped-api-key-permissions) endpoint.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "Resources": {
+            "type": "object",
+            "description": "The resources the key can access, keyed by resource type (e.g. \"edgescript\", \"videolibrary\"). Each value is a list of resource IDs the key may access, or \"*\" to allow all resources of that type. A permission only works on a resource type listed here: add an entry for each resource type in Permissions. The valid resource type keys are the same ones returned by the [Get Scoped API Key Permissions](/api-reference/core/scoped-api-keys/get-scoped-api-key-permissions) endpoint.",
+            "nullable": true,
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "GlobalAllow": {
+            "type": "boolean",
+            "description": "Grants full admin on every resource, letting this key stand in for a legacy API key. When true, Permissions and Resources must be empty or omitted."
+          }
+        }
+      },
+      "GetScopedApiKeyResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Id": {
+            "type": "string",
+            "description": "The ID of the scoped API key.",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "description": "The name of the key.",
+            "nullable": true
+          },
+          "Description": {
+            "type": "string",
+            "description": "The description of the key, or null if it has none.",
+            "nullable": true
+          },
+          "ValidIps": {
+            "type": "array",
+            "description": "The IP addresses or CIDR blocks allowed to use the key. Empty or null means any IP address.",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "Expiry": {
+            "type": "string",
+            "description": "The UTC date and time after which the key stops working, or null if it never expires.",
+            "format": "date-time",
+            "nullable": true
+          },
+          "Permissions": {
+            "type": "array",
+            "description": "The permission scopes granted to the key, lowercased, such as \"pullzone.read\".",
+            "nullable": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "Resources": {
+            "type": "object",
+            "description": "The resources the key can access, keyed by lowercased resource type. \"*\" allows all resources of that type. The key can't access a resource type with no entry, or with an empty list.",
+            "nullable": true,
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ScopedResourceNameResponse"
+              }
+            }
+          },
+          "OwnerId": {
+            "type": "string",
+            "description": "The ID of the user who created the key: the account owner or a team member.",
+            "nullable": true
+          },
+          "GlobalAllow": {
+            "type": "boolean",
+            "description": "Whether the key skips permission and resource checks, standing in for the account API key."
+          }
+        }
+      },
+      "ScopedResourceNameResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Id": {
+            "type": "string",
+            "description": "The resource ID, or \"*\" for all resources of the type.",
+            "nullable": true
+          },
+          "Name": {
+            "type": "string",
+            "description": "The resource's name when the key was created, or null for \"*\" and for keys created before names were recorded.",
+            "nullable": true
+          }
+        }
+      },
+      "ScopedResourceTypeInfo": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "DisplayName": {
+            "type": "string",
+            "description": "The product name shown in the dashboard.",
+            "nullable": true
+          },
+          "Description": {
+            "type": "string",
+            "description": "A short description of the product.",
+            "nullable": true
+          },
+          "Permissions": {
+            "type": "object",
+            "description": "The permissions you can grant for this resource type, keyed by permission name, such as \"PullZone.Read\".",
+            "nullable": true,
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ScopedPermissionInfo"
+            }
+          }
+        }
+      },
+      "ScopedPermissionInfo": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "WildcardOnly": {
+            "type": "boolean",
+            "description": "Whether the permission only works when the key allows all resources of this type (\"*\" in Resources), for example because it creates resources. Specific resource IDs don't grant it."
+          }
+        }
+      },
+      "PaginationListModelOfGetScopedApiKeyResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Items": {
+            "type": "array",
+            "nullable": true,
+            "items": {
+              "$ref": "#/components/schemas/GetScopedApiKeyResponse"
+            }
+          },
+          "CurrentPage": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "TotalItems": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "HasMoreItems": {
+            "type": "boolean"
+          }
+        }
+      },
       "ResetPullZoneSecurityKeyModel": {
         "type": "object",
         "additionalProperties": false,
@@ -17464,6 +18219,9 @@
     },
     {
       "name": "Search"
+    },
+    {
+      "name": "Scoped API Keys"
     },
     {
       "name": "Pull Zone"
