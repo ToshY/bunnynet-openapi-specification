@@ -10984,7 +10984,7 @@
             "type": "boolean"
           },
           "OriginType": {
-            "description": "The type of the origin for this Pull Zone\n\n0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone",
+            "description": "The type of the origin for this Pull Zone\n\n0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone\n8 = Stream Library",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/PullZoneOriginType"
@@ -11665,7 +11665,7 @@
       },
       "PullZoneOriginType": {
         "type": "integer",
-        "description": "0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone",
+        "description": "0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone\n8 = Stream Library",
         "x-enumNames": [
           "OriginUrl",
           "DnsAccelerate",
@@ -11673,7 +11673,8 @@
           "LoadBalancer",
           "EdgeScript",
           "MagicContainers",
-          "PushZone"
+          "PushZone",
+          "StreamLibrary"
         ],
         "enum": [
           0,
@@ -11682,7 +11683,8 @@
           3,
           4,
           5,
-          6
+          6,
+          8
         ]
       },
       "BunnyAiImageBlueprintModel": {
@@ -12458,7 +12460,7 @@
             ]
           },
           "OriginType": {
-            "description": "Determine the type of the origin for this Pull Zone\n\n0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone",
+            "description": "Determine the type of the origin for this Pull Zone\n\n0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone\n8 = Stream Library",
             "nullable": true,
             "oneOf": [
               {
@@ -13427,7 +13429,7 @@
             ]
           },
           "OriginType": {
-            "description": "Determine the type of the origin for this Pull Zone\n\n0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone",
+            "description": "Determine the type of the origin for this Pull Zone\n\n0 = Origin URL\n1 = DNS Accelerate\n2 = Storage Zone\n3 = Load Balancer\n4 = Edge Script\n5 = Magic Containers\n6 = Push Zone\n8 = Stream Library",
             "nullable": true,
             "oneOf": [
               {
