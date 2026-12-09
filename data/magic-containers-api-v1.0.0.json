@@ -2,7 +2,7 @@
   "openapi": "3.0.4",
   "info": {
     "title": "Public API",
-    "description": "Public API endpoints for user consumption. Release version: v1.12.3.0",
+    "description": "Public API endpoints for user consumption. Release version: v1.12.4.1",
     "version": "1.0"
   },
   "servers": [
@@ -1531,6 +1531,76 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Scoped API Key": []
+          },
+          {
+            "AccessKey": []
+          }
+        ]
+      }
+    },
+    "/apps/by-slug/{slug}": {
+      "get": {
+        "tags": [
+          "Applications"
+        ],
+        "summary": "Get Application By Slug",
+        "description": "Retrieves an application by its URL-safe slug identifier.\n\nScoped API key permissions (any one of):\n\n- `MagicContainers.Update`\n- `MagicContainers.Read`",
+        "operationId": "GetApplicationBySlug",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Application retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Application"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "User is unauthorized.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No application with this slug exists.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDetails"
                 }
               }
             }
@@ -5206,6 +5276,13 @@
             "pattern": "[A-Za-z0-9-\\s]+",
             "type": "string"
           },
+          "slug": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]([a-z0-9]*(-[a-z0-9]+)*)?$",
+            "type": "string",
+            "description": "Optional URL-safe slug for this application, used as a per-account alias for the by-slug endpoint.\nIf omitted, a slug is auto-generated from the name. Must be lowercase alphanumeric with\nhyphens, 1-64 characters, unique per account. Only applied on create; ignored on update.",
+            "nullable": true
+          },
           "runtimeType": {
             "$ref": "#/components/schemas/ApplicationRuntimeType"
           },
@@ -5256,6 +5333,10 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -5368,6 +5449,10 @@
           "name": {
             "type": "string"
           },
+          "slug": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
             "type": "string"
           },
@@ -5402,6 +5487,10 @@
           "name": {
             "minLength": 1,
             "type": "string"
+          },
+          "slug": {
+            "type": "string",
+            "nullable": true
           },
           "displayEndpoint": {
             "$ref": "#/components/schemas/DisplayEndpoint"
