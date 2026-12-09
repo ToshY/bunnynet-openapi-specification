@@ -13884,6 +13884,14 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "FtpEnabled": {
+            "type": "boolean",
+            "description": "Whether FTP access is enabled."
+          },
+          "SftpEnabled": {
+            "type": "boolean",
+            "description": "Whether SFTP access is enabled."
+          },
           "Id": {
             "type": "integer",
             "description": "The ID of the storage zone",
@@ -14034,6 +14042,16 @@
           "Region"
         ],
         "properties": {
+          "FtpEnabled": {
+            "type": "boolean",
+            "description": "Whether FTP access is enabled. Omitted or null defaults to false.",
+            "nullable": true
+          },
+          "SftpEnabled": {
+            "type": "boolean",
+            "description": "Whether SFTP access is enabled. Omitted or null defaults to false.",
+            "nullable": true
+          },
           "Name": {
             "type": "string",
             "description": "The name of the storage zone",
@@ -14075,6 +14093,16 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "FtpEnabled": {
+            "type": "boolean",
+            "description": "Whether FTP access is enabled. Omitted or null leaves the current setting unchanged.",
+            "nullable": true
+          },
+          "SftpEnabled": {
+            "type": "boolean",
+            "description": "Whether SFTP access is enabled. Omitted or null leaves the current setting unchanged.",
+            "nullable": true
+          },
           "ReplicationZones": {
             "type": "array",
             "description": "The list of replication zones enabld for the storage zone",
