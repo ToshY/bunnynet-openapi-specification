@@ -380,6 +380,71 @@
         ]
       }
     },
+    "/dnszone/resolve": {
+      "get": {
+        "tags": [
+          "DNS Zone"
+        ],
+        "summary": "Resolve DNS Zone ID by domain",
+        "description": "Scoped API key permissions (any one of):\n\n- `DnsZone.Read`\n- `DnsZone.Update`",
+        "operationId": "DnsZonePublic_Resolve",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "description": "The domain of the DNS Zone, e.g. example.com. Must match the zone's domain as it was added, ignoring case; subdomains are not resolved to their parent zone.",
+            "schema": {
+              "type": "string",
+              "nullable": true
+            },
+            "x-position": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The ID of the DNS Zone with the requested domain",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResolvedDnsZoneModel"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The domain is missing or empty",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorData"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No DNS Zone with the requested domain exists on the account"
+          },
+          "401": {
+            "description": "The request authorization failed"
+          },
+          "403": {
+            "description": "The API key is not granted a DNS Zone with the requested domain"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "Scoped API Key": []
+          },
+          {
+            "AccessKey": []
+          }
+        ]
+      }
+    },
     "/dnszone/{id}/export": {
       "get": {
         "tags": [
@@ -6142,7 +6207,7 @@
           "Scoped API Keys"
         ],
         "summary": "Copy Scoped API Key",
-        "description": "Creates a new scoped API key from an existing one. The new key needs its own name; every other field you leave out is taken from the source key. The source key keeps working.\n\nThe response holds the key itself in `Key`. It's returned only once, so store it securely.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "description": "Creates a new scoped API key from an existing one. The new key needs its own name; every other field you leave out is taken from the source key. The source key keeps working.\n\nThe response holds the key itself in `Key`. It's returned only once, so store it securely.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members only see and manage the scoped API keys they created.",
         "operationId": "CopyScopedApiKeyEndpoint_CopyScopedApiKey",
         "parameters": [
           {
@@ -6228,16 +6293,14 @@
             "AccessKey": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           },
           {
             "bearer": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           }
         ]
@@ -6313,16 +6376,14 @@
             "AccessKey": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           },
           {
             "bearer": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           }
         ]
@@ -6332,7 +6393,7 @@
           "Scoped API Keys"
         ],
         "summary": "List Scoped API Keys",
-        "description": "Lists the scoped API keys on your account, ordered by ID. The response never includes the keys themselves.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "description": "Lists the scoped API keys on your account, ordered by ID. The response never includes the keys themselves.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members only see and manage the scoped API keys they created.",
         "operationId": "ListScopedApiKeysEndpoint_ListScopedApiKeys",
         "parameters": [
           {
@@ -6398,16 +6459,14 @@
             "AccessKey": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           },
           {
             "bearer": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           }
         ]
@@ -6419,7 +6478,7 @@
           "Scoped API Keys"
         ],
         "summary": "Delete Scoped API Key",
-        "description": "Deletes a scoped API key. Requests made with the key stop working, though some services can keep accepting it for a few minutes.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "description": "Deletes a scoped API key. Requests made with the key stop working, though some services can keep accepting it for a few minutes.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members only see and manage the scoped API keys they created.",
         "operationId": "DeleteScopedApiKeyEndpoint_DeleteScopedApiKey",
         "parameters": [
           {
@@ -6462,16 +6521,14 @@
             "AccessKey": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           },
           {
             "bearer": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           }
         ]
@@ -6481,7 +6538,7 @@
           "Scoped API Keys"
         ],
         "summary": "Get Scoped API Key",
-        "description": "Returns a scoped API key's name, permissions, resources, allowed IP addresses and expiry. The key itself is never returned.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members with permission to manage API keys only see and manage the scoped API keys they created.",
+        "description": "Returns a scoped API key's name, permissions, resources, allowed IP addresses and expiry. The key itself is never returned.\n\nCall this endpoint with your account API key. A scoped API key can call it only if it was created with `GlobalAllow`; any other scoped API key gets `401 Unauthorized`.\n\nTeam members only see and manage the scoped API keys they created.",
         "operationId": "GetScopedApiKeyEndpoint_GetScopedApiKey",
         "parameters": [
           {
@@ -6531,16 +6588,14 @@
             "AccessKey": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           },
           {
             "bearer": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           }
         ]
@@ -6583,16 +6638,14 @@
             "AccessKey": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           },
           {
             "bearer": [
               "User",
               "UserApi",
-              "SubuserManageApiKeys",
-              "SubuserAPIManageApiKeys"
+              "Subuser"
             ]
           }
         ]
@@ -9838,6 +9891,40 @@
           1
         ]
       },
+      "ResolvedDnsZoneModel": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "Id": {
+            "type": "integer",
+            "description": "The ID of the DNS Zone",
+            "format": "int64"
+          },
+          "Domain": {
+            "type": "string",
+            "description": "The domain of the DNS Zone",
+            "nullable": true
+          }
+        }
+      },
+      "ApiErrorData": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ErrorKey": {
+            "type": "string",
+            "nullable": true
+          },
+          "Field": {
+            "type": "string",
+            "nullable": true
+          },
+          "Message": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "UpdateDnsZoneModel": {
         "type": "object",
         "additionalProperties": false,
@@ -9883,24 +9970,6 @@
           "LoggingIPAnonymizationEnabled": {
             "type": "boolean",
             "description": "Determines if the log anonoymization should be enabled",
-            "nullable": true
-          }
-        }
-      },
-      "ApiErrorData": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "ErrorKey": {
-            "type": "string",
-            "nullable": true
-          },
-          "Field": {
-            "type": "string",
-            "nullable": true
-          },
-          "Message": {
-            "type": "string",
             "nullable": true
           }
         }

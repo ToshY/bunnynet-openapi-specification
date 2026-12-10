@@ -2649,6 +2649,14 @@
                 "$ref": "#/components/schemas/EdgeScriptTypes"
               }
             ]
+          },
+          "Integration": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SourceCodeIntegrationModel"
+              }
+            ]
           }
         }
       },
