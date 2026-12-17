@@ -29,11 +29,11 @@
   {
     "source": "https://video.bunnycdn.com/openapi/bunnynet-video-api.public.json",
     "sourceDescription": "Stream API",
-    "version": "1.6.34",
-    "updatedAt": "2026-12-17T11:31:47Z",
+    "version": "1.6.35",
+    "updatedAt": "2026-12-17T17:29:28Z",
     "fileName": "stream-api.json",
     "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/stream-api.json",
-    "fileSha256": "758d83ae0dc1916cf26e07bb2f1ff1b3ea76d8ac99f751426399a3c9f24ea474"
+    "fileSha256": "c6957f700172f14e3386ece9333c191558ad4be60957917ccf2d475077fa9a3d"
   },
   {
     "source": "https://api.bunny.net/shield/docs/v1/swagger.json",
