@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "source": "https://core-api-public-docs.b-cdn.net/docs/v3/public.json",
+    "sourceDescription": "Core Platform API",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-17T11:31:46Z",
+    "fileName": "core-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/core-api.json",
+    "fileSha256": "b9c45e40d2c4c0d8fb7a8451ad093d9eefd5350232fb9f63b2b81ee66b737d89"
+  },
+  {
+    "source": "https://docs.bunny.net/docs/api-reference/origin-errors/openapi.json",
+    "sourceDescription": "Origin Errors API",
+    "version": "1.0.0",
+    "updatedAt": "2026-03-21T12:19:59Z",
+    "fileName": "origin-errors-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/origin-errors-api.json",
+    "fileSha256": "5faf4341126b61d916969320d160c64591dedc2448b89c4fe3c8091636e59240"
+  },
+  {
+    "source": "https://docs.bunny.net/docs/api-reference/storage/openapi.json",
+    "sourceDescription": "Storage API",
+    "version": "1.0.0",
+    "updatedAt": "2026-06-09T14:11:59Z",
+    "fileName": "edge-storage-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/edge-storage-api.json",
+    "fileSha256": "c0946d3082c31204ab662a6f42c102c054afa23cc8966477ed34b59b48b37204"
+  },
+  {
+    "source": "https://video.bunnycdn.com/openapi/bunnynet-video-api.public.json",
+    "sourceDescription": "Stream API",
+    "version": "1.6.34",
+    "updatedAt": "2026-12-17T11:31:47Z",
+    "fileName": "stream-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/stream-api.json",
+    "fileSha256": "758d83ae0dc1916cf26e07bb2f1ff1b3ea76d8ac99f751426399a3c9f24ea474"
+  },
+  {
+    "source": "https://api.bunny.net/shield/docs/v1/swagger.json",
+    "sourceDescription": "Shield API",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-24T03:29:08Z",
+    "fileName": "shield-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/shield-api.json",
+    "fileSha256": "bbada8ce6c8045ef803704f49aa3d6a4873e576d025a06b0bf434e60ea8d8c22"
+  },
+  {
+    "source": "https://core-api-public-docs.b-cdn.net/docs/v3/compute.json",
+    "sourceDescription": "Edge Scripting API",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-17T11:31:48Z",
+    "fileName": "edge-scripting-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/edge-scripting-api.json",
+    "fileSha256": "cfb5e9302b46997fd35cbda854aeb1530220b1355b79e1a3b0a41f9d0cf4259c"
+  },
+  {
+    "source": "https://api-mc.opsbunny.net/docs/public/swagger.json",
+    "sourceDescription": "Magic Containers API",
+    "version": "1.0.0",
+    "updatedAt": "2026-12-17T11:31:49Z",
+    "fileName": "magic-containers-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/magic-containers-api.json",
+    "fileSha256": "b4b8e6b3896c561dfc19303be5ff1350d765631087400508032feb23bf1ddfd4"
+  },
+  {
+    "source": "https://api.bunny.net/database/docs/private/api.json",
+    "sourceDescription": "Database API",
+    "version": "1.0.1",
+    "updatedAt": "2026-12-17T11:31:49Z",
+    "fileName": "database-api.json",
+    "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/database-api.json",
+    "fileSha256": "7c19dc44a3493902557a95efcfc806a98620be90d9702ebac1852d526f8c1109"
+  }
+]

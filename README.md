@@ -9,14 +9,18 @@ Data is available at [toshy.github.io/bunnynet-openapi-specification](https://to
 ```text
 https://toshy.github.io/bunnynet-openapi-specification/
 ├── manifest.json
-├── core-api-v1.0.0.json
-├── edge-scripting-api-v1.0.0.json
-├── edge-storage-api-v1.0.0.json
-├── magic-containers-api-v1.0.0.json
-├── origin-errors-api-v1.0.0.json
-├── shield-api-v1.0.0.json
-└── stream-api-v1.0.0.json
+├── core-api.json
+├── database-api.json
+├── edge-scripting-api.json
+├── edge-storage-api.json
+├── magic-containers-api.json
+├── origin-errors-api.json
+├── shield-api.json
+└── stream-api.json
 ```
+
+> [!NOTE]
+> Each API has a single file that is updated in place, so changes show up as regular diffs in the git history. The spec's version (from `.info.version`) is listed in the `version` field of [`manifest.json`](https://toshy.github.io/bunnynet-openapi-specification/manifest.json).
 
 ## ⌛ Schedule
 
