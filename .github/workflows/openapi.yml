@@ -6,6 +6,11 @@ concurrency:
 
 on:
   workflow_dispatch:
+    inputs:
+      force_deploy:
+        description: Deploy data/ to GitHub Pages even if no specs changed
+        type: boolean
+        default: false
   schedule:
     - cron: '0 0,6,12,18 * * *'
 
@@ -57,12 +62,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload pages artifact
-        if: steps.auto-commit-action.outputs.changes_detected == 'true'
+        if: steps.auto-commit-action.outputs.changes_detected == 'true' || inputs.force_deploy
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./data
 
       - name: Deploy to GitHub Pages
-        if: steps.auto-commit-action.outputs.changes_detected == 'true'
+        if: steps.auto-commit-action.outputs.changes_detected == 'true' || inputs.force_deploy
         id: deployment
         uses: actions/deploy-pages@v5
