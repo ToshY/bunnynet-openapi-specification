@@ -41,8 +41,7 @@ tasks:
         fi
 
         # Extract API links from new HTML structure
-        grep -oP '<a[^>]*href="([^"]+)"[^>]*>([^<]+)</a>' "$temp_html" | \
-        grep -E '(Core Platform API|Origin Errors API|Storage API|Stream API|Shield API|Edge Scripting API|Magic Containers API)' | \
+        # Feed the loop via process substitution (not a pipe) so manifest_entries survives the loop
         while IFS=$'\n' read -r line; do
           href=$(echo "$line" | grep -oP 'href="\K[^"]+')
           text=$(echo "$line" | grep -oP '>[^<]+</a>' | sed 's/>//;s/<\/a>//')
@@ -58,6 +57,7 @@ tasks:
             *"shield api"*) base_filename="shield-api" ;;
             *"edge scripting api"*) base_filename="edge-scripting-api" ;;
             *"magic containers api"*) base_filename="magic-containers-api" ;;
+            *"database api"*) base_filename="database-api" ;;
             *)
               base_filename="$(echo "$text" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed 's/^-//;s/-$//')"
               ;;
@@ -106,8 +106,8 @@ tasks:
             api_version="${api_version}.0"
           fi
 
-          # Construct final filename with version
-          filename="${base_filename}-v${api_version}.json"
+          # Filename is version-free so each spec diffs in place; the version is recorded in the manifest
+          filename="${base_filename}.json"
           filepath="$out_dir/$filename"
 
           new_hash=$(sha256sum "$tempfile" | awk '{print $1}')
@@ -127,6 +127,7 @@ tasks:
           manifest_entries=$(echo "$manifest_entries" | jq \
             --arg source "$full_url" \
             --arg sourceDescription "$text" \
+            --arg version "$api_version" \
             --arg updatedAt "$updatedAt" \
             --arg fileName "$filename" \
             --arg fileUrl "https://${GIHUB_PAGES_URL}/$filename" \
@@ -134,13 +135,17 @@ tasks:
             '. + [{
               source: $source,
               sourceDescription: $sourceDescription,
+              version: $version,
               updatedAt: $updatedAt,
               fileName: $fileName,
               fileUrl: $fileUrl,
               fileSha256: $fileSha256
             }]'
           )
-        done
-        
+        done < <(
+          grep -oP '<a[^>]*href="([^"]+)"[^>]*>([^<]+)</a>' "$temp_html" | \
+          grep -E '(Core Platform API|Origin Errors API|Storage API|Stream API|Shield API|Edge Scripting API|Magic Containers API|Database API)'
+        )
+
         # Save manifest to file
         echo "$manifest_entries" > "$out_dir/manifest.json"
