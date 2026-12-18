@@ -57,10 +57,10 @@
     "source": "https://api-mc.opsbunny.net/docs/public/swagger.json",
     "sourceDescription": "Magic Containers API",
     "version": "1.0.0",
-    "updatedAt": "2026-12-17T11:31:49Z",
+    "updatedAt": "2026-12-18T16:57:42Z",
     "fileName": "magic-containers-api.json",
     "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/magic-containers-api.json",
-    "fileSha256": "b4b8e6b3896c561dfc19303be5ff1350d765631087400508032feb23bf1ddfd4"
+    "fileSha256": "94341b4fb0973b0155fe37ae5435f5c488af3ce9afdbde2295225ed7dd5e1c71"
   },
   {
     "source": "https://api.bunny.net/database/docs/private/api.json",
