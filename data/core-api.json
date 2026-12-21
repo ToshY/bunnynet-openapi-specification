@@ -14109,14 +14109,6 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "FtpEnabled": {
-            "type": "boolean",
-            "description": "Whether FTP access is enabled."
-          },
-          "SftpEnabled": {
-            "type": "boolean",
-            "description": "Whether SFTP access is enabled."
-          },
           "Id": {
             "type": "integer",
             "description": "The ID of the storage zone",
@@ -14232,6 +14224,18 @@
                 "$ref": "#/components/schemas/StorageZoneS3Type"
               }
             ]
+          },
+          "ReadOnly": {
+            "type": "boolean",
+            "description": "Determines if the storage zone is temporarily read-only. While read-only, every write to the zone is rejected and reads continue."
+          },
+          "FtpEnabled": {
+            "type": "boolean",
+            "description": "Whether FTP access is enabled."
+          },
+          "SftpEnabled": {
+            "type": "boolean",
+            "description": "Whether SFTP access is enabled."
           }
         }
       },

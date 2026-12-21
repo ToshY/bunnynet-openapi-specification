@@ -3,10 +3,10 @@
     "source": "https://core-api-public-docs.b-cdn.net/docs/v3/public.json",
     "sourceDescription": "Core Platform API",
     "version": "1.0.0",
-    "updatedAt": "2026-12-17T11:31:46Z",
+    "updatedAt": "2026-12-21T13:37:27Z",
     "fileName": "core-api.json",
     "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/core-api.json",
-    "fileSha256": "b9c45e40d2c4c0d8fb7a8451ad093d9eefd5350232fb9f63b2b81ee66b737d89"
+    "fileSha256": "b9af71b57b878f5fd39a95a934eb419ea83dacdf1725eb1e05a10f89d70acaaf"
   },
   {
     "source": "https://docs.bunny.net/docs/api-reference/origin-errors/openapi.json",
@@ -65,10 +65,10 @@
   {
     "source": "https://api.bunny.net/database/docs/private/api.json",
     "sourceDescription": "Database API",
-    "version": "1.0.1",
-    "updatedAt": "2026-12-17T11:31:49Z",
+    "version": "1.0.3",
+    "updatedAt": "2026-12-21T13:37:34Z",
     "fileName": "database-api.json",
     "fileUrl": "https://toshy.github.io/bunnynet-openapi-specification/database-api.json",
-    "fileSha256": "7c19dc44a3493902557a95efcfc806a98620be90d9702ebac1852d526f8c1109"
+    "fileSha256": "02440b54d3c9ebb7861f6c62e61db9676a72c93420bdd5acdd02754973cc4d2b"
   }
 ]
